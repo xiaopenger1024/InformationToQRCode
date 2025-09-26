@@ -301,10 +301,70 @@ class QRCodeGenerator {
         try {
             const qrImage = this.qrCanvas.querySelector('img');
             if (qrImage) {
-                const link = document.createElement('a');
-                link.download = `qrcode_${new Date().getTime()}.png`;
-                link.href = qrImage.src;
-                link.click();
+                // 创建canvas来合成二维码和边框样式
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+
+                // 获取当前样式设置
+                const borderWidth = parseInt(this.borderWidth.value);
+                const borderRadius = parseInt(this.borderRadius.value);
+                const borderColor = this.borderColor.value;
+                const backgroundColor = this.backgroundColor.value;
+
+                // 获取二维码图像尺寸
+                const qrSize = parseInt(this.qrSize.value);
+                const totalSize = qrSize + (borderWidth * 2) + 10; // 加上边框和内边距
+
+                // 设置canvas尺寸
+                canvas.width = totalSize;
+                canvas.height = totalSize;
+
+                // 绘制背景
+                ctx.fillStyle = backgroundColor;
+                ctx.fillRect(0, 0, totalSize, totalSize);
+
+                // 如果有边框，绘制边框
+                if (borderWidth > 0) {
+                    ctx.fillStyle = borderColor;
+                    this.drawRoundedRect(ctx, 0, 0, totalSize, totalSize, borderRadius);
+                    ctx.fill();
+
+                    // 在边框内部绘制背景
+                    ctx.fillStyle = backgroundColor;
+                    this.drawRoundedRect(ctx, borderWidth, borderWidth, totalSize - borderWidth * 2, totalSize - borderWidth * 2, Math.max(0, borderRadius - borderWidth));
+                    ctx.fill();
+
+                    // 计算二维码图像位置（居中）
+                    const qrX = borderWidth + 5;
+                    const qrY = borderWidth + 5;
+                    const qrDisplaySize = qrSize;
+
+                    // 绘制二维码图像
+                    ctx.drawImage(qrImage, qrX, qrY, qrDisplaySize, qrDisplaySize);
+                } else {
+                    // 没有边框，直接绘制二维码图像（居中）
+                    const qrX = 5;
+                    const qrY = 5;
+                    const qrDisplaySize = qrSize;
+
+                    // 绘制二维码图像
+                    ctx.drawImage(qrImage, qrX, qrY, qrDisplaySize, qrDisplaySize);
+                }
+
+                // 转换为数据URL并下载
+                canvas.toBlob((blob) => {
+                    const url = URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.download = `qrcode_${new Date().getTime()}.png`;
+                    link.href = url;
+                    link.click();
+
+                    // 清理URL对象
+                    setTimeout(() => {
+                        URL.revokeObjectURL(url);
+                    }, 100);
+                }, 'image/png');
+
             } else {
                 this.showError('请先生成二维码');
             }
@@ -312,6 +372,21 @@ class QRCodeGenerator {
             console.error('下载失败:', error);
             this.showError('下载二维码失败，请重试');
         }
+    }
+
+    // 绘制圆角矩形的辅助函数
+    drawRoundedRect(ctx, x, y, width, height, radius) {
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.lineTo(x + width - radius, y);
+        ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+        ctx.lineTo(x + width, y + height - radius);
+        ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+        ctx.lineTo(x + radius, y + height);
+        ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+        ctx.lineTo(x, y + radius);
+        ctx.quadraticCurveTo(x, y, x + radius, y);
+        ctx.closePath();
     }
 
     clearResult() {
