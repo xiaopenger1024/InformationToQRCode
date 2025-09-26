@@ -19,7 +19,7 @@ body {
     border-radius: 20px;
     padding: 40px;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-    max-width: 500px;
+    max-width: 600px;
     width: 100%;
     text-align: center;
 }
@@ -186,6 +186,232 @@ textarea:focus {
     0%, 100% { transform: translateX(0); }
     25% { transform: translateX(-5px); }
     75% { transform: translateX(5px); }
+}
+
+/* 样式定制区域 */
+.style-section {
+    background: #f8f9fa;
+    border-radius: 15px;
+    padding: 25px;
+    margin: 25px 0;
+    text-align: left;
+}
+
+.style-section h3 {
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+    text-align: center;
+    border-bottom: 2px solid #e9ecef;
+    padding-bottom: 10px;
+}
+
+.style-group {
+    margin-bottom: 25px;
+}
+
+.style-group:last-child {
+    margin-bottom: 0;
+}
+
+.style-group h4 {
+    color: #555;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* 颜色设置 */
+.color-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.color-input {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.color-input label {
+    color: #666;
+    font-weight: 500;
+    min-width: 60px;
+}
+
+.color-input input[type="color"] {
+    width: 50px;
+    height: 35px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background: none;
+}
+
+.preset-colors {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.preset-colors span {
+    color: #666;
+    font-weight: 500;
+    margin-right: 5px;
+}
+
+.preset-color {
+    width: 40px;
+    height: 30px;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 11px;
+    color: white;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.preset-color:hover {
+    transform: scale(1.1);
+    border-color: #667eea;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* 边框设置 */
+.border-options {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+.border-input {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.border-input label {
+    color: #666;
+    font-weight: 500;
+    min-width: 80px;
+}
+
+.border-input input[type="range"] {
+    flex: 1;
+    height: 6px;
+    border-radius: 3px;
+    background: #ddd;
+    outline: none;
+    -webkit-appearance: none;
+}
+
+.border-input input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #667eea;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.border-input input[type="range"]::-webkit-slider-thumb:hover {
+    background: #5a6fd8;
+}
+
+.border-input span {
+    color: #333;
+    font-weight: 600;
+    min-width: 35px;
+    text-align: right;
+}
+
+/* 高级设置 */
+.advanced-options {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+.select-input {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.select-input label {
+    color: #666;
+    font-weight: 500;
+    min-width: 80px;
+}
+
+.select-input select {
+    flex: 1;
+    padding: 8px 12px;
+    border: 2px solid #e1e5e9;
+    border-radius: 6px;
+    background: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+}
+
+.select-input select:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .container {
+        max-width: 100%;
+        padding: 30px 20px;
+        margin: 10px;
+    }
+
+    .style-section {
+        padding: 20px 15px;
+    }
+
+    .color-options {
+        grid-template-columns: 1fr;
+    }
+
+    .preset-colors {
+        justify-content: center;
+    }
+
+    .preset-colors span {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .border-input, .select-input {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .border-input label, .select-input label {
+        min-width: auto;
+    }
+
+    .border-input input[type="range"] {
+        width: 100%;
+    }
+
+    .select-input select {
+        width: 100%;
+    }
 }
 
 @media (max-width: 600px) {

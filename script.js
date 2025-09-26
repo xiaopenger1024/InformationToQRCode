@@ -1,5 +1,6 @@
 class QRCodeGenerator {
     constructor() {
+        // 基础元素
         this.textInput = document.getElementById('textInput');
         this.qrSize = document.getElementById('qrSize');
         this.generateBtn = document.getElementById('generateBtn');
@@ -9,7 +10,18 @@ class QRCodeGenerator {
         this.clearBtn = document.getElementById('clearBtn');
         this.errorMessage = document.getElementById('errorMessage');
 
+        // 样式控制元素
+        this.foregroundColor = document.getElementById('foregroundColor');
+        this.backgroundColor = document.getElementById('backgroundColor');
+        this.borderWidth = document.getElementById('borderWidth');
+        this.borderWidthValue = document.getElementById('borderWidthValue');
+        this.borderRadius = document.getElementById('borderRadius');
+        this.borderRadiusValue = document.getElementById('borderRadiusValue');
+        this.borderColor = document.getElementById('borderColor');
+        this.errorLevel = document.getElementById('errorLevel');
+
         this.initializeEventListeners();
+        this.initializeStyleControls();
     }
 
     initializeEventListeners() {
@@ -25,6 +37,42 @@ class QRCodeGenerator {
 
         this.textInput.addEventListener('input', () => {
             this.hideError();
+        });
+    }
+
+    initializeStyleControls() {
+        // 预设配色按钮事件
+        const presetColors = document.querySelectorAll('.preset-color');
+        presetColors.forEach(button => {
+            button.addEventListener('click', () => {
+                const foreground = button.dataset.foreground;
+                const background = button.dataset.background;
+                this.foregroundColor.value = foreground;
+                this.backgroundColor.value = background;
+                this.updateQRStyle();
+            });
+        });
+
+        // 边框宽度滑块事件
+        this.borderWidth.addEventListener('input', () => {
+            this.borderWidthValue.textContent = this.borderWidth.value;
+            this.updateQRStyle();
+        });
+
+        // 边框圆角滑块事件
+        this.borderRadius.addEventListener('input', () => {
+            this.borderRadiusValue.textContent = this.borderRadius.value;
+            this.updateQRStyle();
+        });
+
+        // 颜色和样式变化事件
+        [this.foregroundColor, this.backgroundColor, this.borderColor, this.errorLevel].forEach(element => {
+            element.addEventListener('change', () => this.updateQRStyle());
+        });
+
+        // 实时预览 - 所有样式控件都支持实时更新
+        [this.foregroundColor, this.backgroundColor, this.borderWidth, this.borderRadius, this.borderColor, this.errorLevel].forEach(element => {
+            element.addEventListener('input', () => this.updateQRStyle());
         });
     }
 
@@ -71,15 +119,26 @@ class QRCodeGenerator {
             // Clear previous QR code
             this.qrCanvas.innerHTML = '';
 
+            // Get error correction level
+            const errorLevelMap = {
+                'L': QRCode.CorrectLevel.L,
+                'M': QRCode.CorrectLevel.M,
+                'Q': QRCode.CorrectLevel.Q,
+                'H': QRCode.CorrectLevel.H
+            };
+
             // Create new QR code instance
             const qrCode = new QRCode(this.qrCanvas, {
                 text: text,
                 width: size,
                 height: size,
-                colorDark: "#000000",
-                colorLight: "#ffffff",
-                correctLevel: QRCode.CorrectLevel.H
+                colorDark: this.foregroundColor.value,
+                colorLight: this.backgroundColor.value,
+                correctLevel: errorLevelMap[this.errorLevel.value]
             });
+
+            // Apply border styles
+            this.updateQRStyle();
 
             this.resultSection.style.display = 'block';
             this.hideError();
@@ -97,6 +156,22 @@ class QRCodeGenerator {
         } finally {
             this.generateBtn.disabled = false;
             this.generateBtn.textContent = '生成二维码';
+        }
+    }
+
+    updateQRStyle() {
+        const qrImage = this.qrCanvas.querySelector('img');
+        if (qrImage) {
+            // Apply border styles to the QR code image
+            const borderWidth = parseInt(this.borderWidth.value);
+            const borderRadius = parseInt(this.borderRadius.value);
+            const borderColor = this.borderColor.value;
+
+            qrImage.style.border = `${borderWidth}px solid ${borderColor}`;
+            qrImage.style.borderRadius = `${borderRadius}px`;
+            qrImage.style.backgroundColor = this.backgroundColor.value;
+            qrImage.style.padding = '5px';
+            qrImage.style.transition = 'all 0.3s ease';
         }
     }
 

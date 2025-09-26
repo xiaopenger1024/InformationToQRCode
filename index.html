@@ -24,7 +24,74 @@
                     <option value="200">小 (200x200)</option>
                     <option value="300" selected>中 (300x300)</option>
                     <option value="400">大 (400x400)</option>
+                    <option value="500">特大 (500x500)</option>
                 </select>
+            </div>
+
+            <!-- 样式定制区域 -->
+            <div class="style-section">
+                <h3>样式定制</h3>
+
+                <!-- 颜色设置 -->
+                <div class="style-group">
+                    <h4>颜色设置</h4>
+                    <div class="color-options">
+                        <div class="color-input">
+                            <label for="foregroundColor">前景色:</label>
+                            <input type="color" id="foregroundColor" value="#000000">
+                        </div>
+                        <div class="color-input">
+                            <label for="backgroundColor">背景色:</label>
+                            <input type="color" id="backgroundColor" value="#ffffff">
+                        </div>
+                    </div>
+                    <div class="preset-colors">
+                        <span>预设配色:</span>
+                        <button class="preset-color" data-foreground="#000000" data-background="#ffffff" style="background: linear-gradient(45deg, #000 50%, #fff 50%);">经典</button>
+                        <button class="preset-color" data-foreground="#1a73e8" data-background="#ffffff" style="background: linear-gradient(45deg, #1a73e8 50%, #fff 50%);">蓝色</button>
+                        <button class="preset-color" data-foreground="#ea4335" data-background="#ffffff" style="background: linear-gradient(45deg, #ea4335 50%, #fff 50%);">红色</button>
+                        <button class="preset-color" data-foreground="#34a853" data-background="#ffffff" style="background: linear-gradient(45deg, #34a853 50%, #fff 50%);">绿色</button>
+                        <button class="preset-color" data-foreground="#000000" data-background="#fbbc04" style="background: linear-gradient(45deg, #000 50%, #fbbc04 50%);">黄色</button>
+                        <button class="preset-color" data-foreground="#ffffff" data-background="#000000" style="background: linear-gradient(45deg, #fff 50%, #000 50%);">反色</button>
+                    </div>
+                </div>
+
+                <!-- 边框设置 -->
+                <div class="style-group">
+                    <h4>边框设置</h4>
+                    <div class="border-options">
+                        <div class="border-input">
+                            <label for="borderWidth">边框宽度:</label>
+                            <input type="range" id="borderWidth" min="0" max="50" value="20">
+                            <span id="borderWidthValue">20</span>px
+                        </div>
+                        <div class="border-input">
+                            <label for="borderRadius">圆角:</label>
+                            <input type="range" id="borderRadius" min="0" max="25" value="8">
+                            <span id="borderRadiusValue">8</span>px
+                        </div>
+                        <div class="color-input">
+                            <label for="borderColor">边框颜色:</label>
+                            <input type="color" id="borderColor" value="#ffffff">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 高级设置 -->
+                <div class="style-group">
+                    <h4>高级设置</h4>
+                    <div class="advanced-options">
+                        <div class="select-input">
+                            <label for="errorLevel">容错级别:</label>
+                            <select id="errorLevel">
+                                <option value="L">低 (L) - 7%</option>
+                                <option value="M" selected>中 (M) - 15%</option>
+                                <option value="Q">较高 (Q) - 25%</option>
+                                <option value="H">高 (H) - 30%</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <button id="generateBtn" class="generate-btn">生成二维码</button>
