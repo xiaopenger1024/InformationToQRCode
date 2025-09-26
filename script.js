@@ -78,13 +78,19 @@ class QRCodeGenerator {
             this.updateQRStyle();
         });
 
-        // 颜色和样式变化事件
-        [this.foregroundColor, this.backgroundColor, this.borderColor, this.errorLevel].forEach(element => {
+        // 颜色选择器特殊处理 - 需要同时监听 input 和 change 事件
+        [this.foregroundColor, this.backgroundColor, this.borderColor].forEach(element => {
+            element.addEventListener('input', () => this.updateQRStyle());
             element.addEventListener('change', () => this.updateQRStyle());
         });
 
-        // 实时预览 - 所有样式控件都支持实时更新
-        [this.foregroundColor, this.backgroundColor, this.borderWidth, this.borderRadius, this.borderColor, this.errorLevel].forEach(element => {
+        // 其他样式控件事件
+        [this.errorLevel].forEach(element => {
+            element.addEventListener('change', () => this.updateQRStyle());
+        });
+
+        // 实时预览 - 滑块控件支持实时更新
+        [this.borderWidth, this.borderRadius].forEach(element => {
             element.addEventListener('input', () => this.updateQRStyle());
         });
     }
@@ -209,25 +215,86 @@ class QRCodeGenerator {
     updateQRStyle() {
         const qrImage = this.qrCanvas.querySelector('img');
         if (qrImage) {
-            // Apply border styles to the QR code image
-            const borderWidth = parseInt(this.borderWidth.value);
-            const borderRadius = parseInt(this.borderRadius.value);
-            const borderColor = this.borderColor.value;
+            // 获取当前二维码的文本内容
+            const currentText = this.textInput.value.trim();
 
-            // 只在边框宽度大于0时应用边框样式
-            if (borderWidth > 0) {
-                qrImage.style.border = `${borderWidth}px solid ${borderColor}`;
-                qrImage.style.borderRadius = `${borderRadius}px`;
-                qrImage.style.padding = '5px';
+            if (currentText) {
+                // 如果颜色发生变化，需要重新生成二维码
+                const currentForegroundColor = this.foregroundColor.value;
+                const currentBackgroundColor = this.backgroundColor.value;
+
+                // 检查是否需要重新生成二维码（颜色变化时）
+                const qrImageStyle = window.getComputedStyle(qrImage);
+                const needsRegeneration = true; // 每次颜色变化都重新生成以确保准确性
+
+                if (needsRegeneration) {
+                    // 保存当前边框设置
+                    const borderWidth = parseInt(this.borderWidth.value);
+                    const borderRadius = parseInt(this.borderRadius.value);
+                    const borderColor = this.borderColor.value;
+
+                    // 重新生成二维码
+                    this.qrCanvas.innerHTML = '';
+
+                    const errorLevelMap = {
+                        'L': QRCode.CorrectLevel.L,
+                        'M': QRCode.CorrectLevel.M,
+                        'Q': QRCode.CorrectLevel.Q,
+                        'H': QRCode.CorrectLevel.H
+                    };
+
+                    const qrCode = new QRCode(this.qrCanvas, {
+                        text: currentText,
+                        width: parseInt(this.qrSize.value),
+                        height: parseInt(this.qrSize.value),
+                        colorDark: currentForegroundColor,
+                        colorLight: currentBackgroundColor,
+                        correctLevel: errorLevelMap[this.errorLevel.value]
+                    });
+
+                    // 获取新生成的二维码图像
+                    const newQrImage = this.qrCanvas.querySelector('img');
+                    if (newQrImage) {
+                        // 重新应用边框样式
+                        if (borderWidth > 0) {
+                            newQrImage.style.border = `${borderWidth}px solid ${borderColor}`;
+                            newQrImage.style.borderRadius = `${borderRadius}px`;
+                            newQrImage.style.padding = '5px';
+                        } else {
+                            newQrImage.style.border = 'none';
+                            newQrImage.style.borderRadius = '0';
+                            newQrImage.style.padding = '0';
+                        }
+
+                        newQrImage.style.backgroundColor = currentBackgroundColor;
+                        newQrImage.style.transition = 'all 0.3s ease';
+                    }
+                }
             } else {
-                qrImage.style.border = 'none';
-                qrImage.style.borderRadius = '0';
-                qrImage.style.padding = '0';
+                // 如果没有文本内容，只应用边框样式
+                this.applyBorderStyles(qrImage);
             }
-
-            qrImage.style.backgroundColor = this.backgroundColor.value;
-            qrImage.style.transition = 'all 0.3s ease';
         }
+    }
+
+    applyBorderStyles(qrImage) {
+        const borderWidth = parseInt(this.borderWidth.value);
+        const borderRadius = parseInt(this.borderRadius.value);
+        const borderColor = this.borderColor.value;
+
+        // 只在边框宽度大于0时应用边框样式
+        if (borderWidth > 0) {
+            qrImage.style.border = `${borderWidth}px solid ${borderColor}`;
+            qrImage.style.borderRadius = `${borderRadius}px`;
+            qrImage.style.padding = '5px';
+        } else {
+            qrImage.style.border = 'none';
+            qrImage.style.borderRadius = '0';
+            qrImage.style.padding = '0';
+        }
+
+        qrImage.style.backgroundColor = this.backgroundColor.value;
+        qrImage.style.transition = 'all 0.3s ease';
     }
 
     downloadQRCode() {
