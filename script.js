@@ -10,6 +10,10 @@ class QRCodeGenerator {
         this.clearBtn = document.getElementById('clearBtn');
         this.errorMessage = document.getElementById('errorMessage');
 
+        // 样式开关和面板
+        this.styleToggle = document.getElementById('styleToggle');
+        this.styleSection = document.getElementById('styleSection');
+
         // 样式控制元素
         this.foregroundColor = document.getElementById('foregroundColor');
         this.backgroundColor = document.getElementById('backgroundColor');
@@ -20,14 +24,23 @@ class QRCodeGenerator {
         this.borderColor = document.getElementById('borderColor');
         this.errorLevel = document.getElementById('errorLevel');
 
+        // 状态管理
+        this.isAdvancedMode = false;
+
         this.initializeEventListeners();
         this.initializeStyleControls();
+
+        // 初始化默认值（极简模式）
+        this.setDefaultSimpleValues();
     }
 
     initializeEventListeners() {
         this.generateBtn.addEventListener('click', () => this.generateQRCode());
         this.downloadBtn.addEventListener('click', () => this.downloadQRCode());
         this.clearBtn.addEventListener('click', () => this.clearResult());
+
+        // 样式开关事件
+        this.styleToggle.addEventListener('click', () => this.toggleAdvancedMode());
 
         this.textInput.addEventListener('keypress', (e) => {
             if (e.key === 'Enter' && e.ctrlKey) {
@@ -74,6 +87,40 @@ class QRCodeGenerator {
         [this.foregroundColor, this.backgroundColor, this.borderWidth, this.borderRadius, this.borderColor, this.errorLevel].forEach(element => {
             element.addEventListener('input', () => this.updateQRStyle());
         });
+    }
+
+    // 设置极简模式的默认值
+    setDefaultSimpleValues() {
+        // 重置为经典黑白样式，无边框
+        this.foregroundColor.value = '#000000';
+        this.backgroundColor.value = '#ffffff';
+        this.borderWidth.value = 0;
+        this.borderWidthValue.textContent = '0';
+        this.borderRadius.value = 0;
+        this.borderRadiusValue.textContent = '0';
+        this.borderColor.value = '#ffffff';
+        this.errorLevel.value = 'M';
+    }
+
+    // 切换高级模式
+    toggleAdvancedMode() {
+        this.isAdvancedMode = !this.isAdvancedMode;
+
+        if (this.isAdvancedMode) {
+            // 展开高级模式
+            this.styleSection.style.display = 'block';
+            this.styleToggle.classList.add('active');
+            this.styleSection.classList.add('expanded');
+        } else {
+            // 收起高级模式，回到极简
+            this.styleSection.classList.remove('expanded');
+            this.styleToggle.classList.remove('active');
+            setTimeout(() => {
+                if (!this.isAdvancedMode) {
+                    this.styleSection.style.display = 'none';
+                }
+            }, 300);
+        }
     }
 
     validateInput(text) {
@@ -167,10 +214,18 @@ class QRCodeGenerator {
             const borderRadius = parseInt(this.borderRadius.value);
             const borderColor = this.borderColor.value;
 
-            qrImage.style.border = `${borderWidth}px solid ${borderColor}`;
-            qrImage.style.borderRadius = `${borderRadius}px`;
+            // 只在边框宽度大于0时应用边框样式
+            if (borderWidth > 0) {
+                qrImage.style.border = `${borderWidth}px solid ${borderColor}`;
+                qrImage.style.borderRadius = `${borderRadius}px`;
+                qrImage.style.padding = '5px';
+            } else {
+                qrImage.style.border = 'none';
+                qrImage.style.borderRadius = '0';
+                qrImage.style.padding = '0';
+            }
+
             qrImage.style.backgroundColor = this.backgroundColor.value;
-            qrImage.style.padding = '5px';
             qrImage.style.transition = 'all 0.3s ease';
         }
     }

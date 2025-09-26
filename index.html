@@ -28,8 +28,17 @@
                 </select>
             </div>
 
-            <!-- 样式定制区域 -->
-            <div class="style-section">
+            <!-- 样式定制开关 -->
+            <div class="style-toggle-container">
+                <button id="styleToggle" class="style-toggle-btn">
+                    <span class="toggle-icon">🎨</span>
+                    <span class="toggle-text">样式定制</span>
+                    <span class="toggle-arrow">▼</span>
+                </button>
+            </div>
+
+            <!-- 样式定制区域 - 默认隐藏 -->
+            <div class="style-section" id="styleSection" style="display: none;">
                 <h3>样式定制</h3>
 
                 <!-- 颜色设置 -->
@@ -62,13 +71,13 @@
                     <div class="border-options">
                         <div class="border-input">
                             <label for="borderWidth">边框宽度:</label>
-                            <input type="range" id="borderWidth" min="0" max="50" value="20">
-                            <span id="borderWidthValue">20</span>px
+                            <input type="range" id="borderWidth" min="0" max="50" value="0">
+                            <span id="borderWidthValue">0</span>px
                         </div>
                         <div class="border-input">
                             <label for="borderRadius">圆角:</label>
-                            <input type="range" id="borderRadius" min="0" max="25" value="8">
-                            <span id="borderRadiusValue">8</span>px
+                            <input type="range" id="borderRadius" min="0" max="25" value="0">
+                            <span id="borderRadiusValue">0</span>px
                         </div>
                         <div class="color-input">
                             <label for="borderColor">边框颜色:</label>

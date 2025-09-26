@@ -109,6 +109,57 @@ textarea:focus {
     transform: translateY(0);
 }
 
+/* 样式定制开关 */
+.style-toggle-container {
+    margin: 20px 0;
+    text-align: center;
+}
+
+.style-toggle-btn {
+    background: #f8f9fa;
+    border: 2px solid #e9ecef;
+    color: #666;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.style-toggle-btn:hover {
+    background: #e9ecef;
+    border-color: #667eea;
+    color: #667eea;
+    transform: translateY(-1px);
+}
+
+.style-toggle-btn.active {
+    background: #667eea;
+    border-color: #667eea;
+    color: white;
+}
+
+.toggle-icon {
+    font-size: 16px;
+}
+
+.toggle-text {
+    font-weight: 500;
+}
+
+.toggle-arrow {
+    font-size: 12px;
+    transition: transform 0.3s ease;
+}
+
+.style-toggle-btn.active .toggle-arrow {
+    transform: rotate(180deg);
+}
+
 .result-section {
     margin-top: 30px;
     padding-top: 30px;
@@ -195,6 +246,16 @@ textarea:focus {
     padding: 25px;
     margin: 25px 0;
     text-align: left;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.style-section.expanded {
+    max-height: 1000px;
+    opacity: 1;
+    margin: 25px 0;
 }
 
 .style-section h3 {
